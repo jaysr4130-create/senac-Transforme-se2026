@@ -1,0 +1,220 @@
+body {
+    background-color: #eeabd0;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-style: normal;
+    /* peso da fonte, quanto maior mais "negrito ela fica"  */
+    color: #000000;
+    margin: 0;
+
+}
+
+h2 {
+    color: #333333;
+}
+
+p {
+    color: #000000
+}
+
+a {
+    color: #000000;
+    text-decoration: none;
+}
+
+#about {
+    /*# siginifica que é um id */
+    background-color: lab(59.36% 40.69 -4.46);
+
+}
+
+/*
+section {
+    margin: 0 5% 50px 5%; TOP RIGHT BOTTOM LEFT
+    margin: 0 5% no eixo Y eixo X 
+    margin: 5% tudo
+
+}*/
+
+.max-w-lg {
+    /*maxima - largura(wideth)- large)*/
+    /*o ponto indica que é uma classe*/
+    max-width: 800px;
+}
+
+.mx-auto {
+    /*m: margem; x: eixo; auto:automatico*/
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.py-2 {
+    /*p: padding; y: eixo; 2:expoente do numero de pixels*/
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.py-3 {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.py-4 {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.py-5 {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
+.py-6 {
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.px-2 {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.px-3 {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.px-4 {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.px-5 {
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.p-2 {
+    padding: 4px;
+}
+
+.bg-blue{
+    background-color: #8f40a3;
+}
+
+.text-white{
+    color: #FFFFFF;
+}
+
+.rounded{ /*arredondamento*/
+    border-radius: 4px;
+}
+
+.rounded-md{
+    border-radius: 6px;
+}
+
+.rounded-lg{
+    border-radius: 8px;
+}
+
+.rounded-xl{
+    border-radius: 12px;
+}
+
+.rounded-full{
+    border-radius: 9999px;
+}
+
+.flex {
+    display: flex;
+}
+
+.gap-2 {
+    gap:8px;
+
+}
+
+.gap-4 {
+    gap:16px;
+}
+
+.gap-8 {
+    gap: 32px;
+}
+
+.itmes-center{
+    align-items: center;
+}
+
+.ml-auto{
+    margin-left: auto;
+}
+
+.mx-4{
+    margin-left: 16;
+    margin-right: 16;
+}
+
+.bg-primary{
+    background-color: #792b65;
+}
+
+.mr-2{
+    margin-right: 4px;
+}
+
+.shadow{
+    box-shadow: 0 1px 3px  rgba(0, 0, 0, 0.15);
+    -webkit-box-shadow: 0 1px 3px  rgba(0, 0, 0, 0.15);
+}
+
+.shadow-md{
+    box-shadow: 0 4px 6px  rgba(0, 0, 0, 0.15);
+    -webkit-box-shadow: 0 4px 6px  rgba(0, 0, 0, 0.15);
+}
+
+.shadow-lg{
+    box-shadow: 0 10px 15px  rgba(0, 0, 0, 0.15);
+    -webkit-box-shadow: 0 10px 15px  rgba(0, 0, 0, 0.15);
+}
+.font{
+    font-size: 20px;
+}
+
+.absolute{
+    position: absolute;
+}
+
+.bottom-0{
+    bottom: 0;
+}
+
+.top-0{
+    top: 0;
+}
+
+.left-0{
+    left: 0;
+}
+
+.fixed{
+    position: fixed;
+}
+
+.left-0{
+    position: 0;
+}
+
+.right{
+    position: 0;
+}
+
+.w-full{
+    width: 100%;
+}
+
+.text-center{
+    text-align: center;
+}
+

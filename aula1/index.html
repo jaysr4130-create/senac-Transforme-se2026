@@ -1,0 +1,48 @@
+</h1>Olá mundo</h1> 
+<h2>Isso é uma mentira</h2> 
+<p>Esse é o primeiro site da <i>Jayane</i></p> 
+
+<h2>Isso é uma verdade</h2> 
+<p>Primeira vez que eu tenho essa aula no <b>Senac</b></p> 
+<h2>Esse é o meu parágrafo de duas linhas</h2>
+<p>Essa é a primeira linhas<br> 
+    essa é a segunda linha
+</p>
+
+
+<h2>Meu formulário</h2>
+<p>Preenche as informações abaixo</p>
+<form id="formRegister"> 
+    
+    Nome:<input id="iName" type="text" placeholder="Digite seu nome completo"/><br> 
+    Email:<input id="iEmail"   type="email" placeholder="Digite o seu melhor email"/><br>
+    Senha:<input id="iPass"   type="password" placeholder="Letra maiúscula e números"/><br>
+    Data de nascinemto:<input id="iBirth" type="date" placeholder="DD/MM/HH"/><br>
+    <button type="submit">Salvar</button>
+</form>
+
+<h2>Resposta</h2>
+
+<pre id="pResponse"></pre>
+
+<script>
+    var formR = document.getElementById("formRegister");
+    formR.addEventListener("submit", (e)=>{
+        e.preventDefault(); //impede atualizar a tela
+        
+       let name=document.getElementById("iName").value 
+       let email=document.getElementById("iEmail").value 
+       let pass=document.getElementById("iPass").value 
+       let birth=document.getElementById("iBirth").value 
+
+       const user = {
+        nome: name,
+        email: email,
+        senha: pass,
+        nascimento: birth
+       }
+
+       let response= document.getElementById("pResponse")
+       response.innerHTML = JSON.stringify(user , null, 4);
+    });
+</script>
