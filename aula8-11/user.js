@@ -2,9 +2,54 @@ var users = JSON.parse(localStorage.getItem("users")) || [];
 var Logado = JSON.parse(localStorage.getItem("Logado")) || {};
 var userLogado = document.getElementById("userLogado"); // acesso com a html
 var usersLista = document.getElementById("usersLista")
-if(usersLista)
-usersLista.innerHTML = JSON.stringify(users,null, 4)
+if(usersLista){
+    let i = 0;
+   users.forEach( (u) => {
+        let tdName = document.createElement("td");
+        tdName.innerHTML = u.nome;
+
+        let tdEmail = document.createElement("td");
+        tdEmail.innerHTML = u.email;
+
+        let tdAction = document.createElement("td");
+        let btV = document.createElement("a");
+        btV.innerHTML = "V";
+        btV.classList.add("Show");
+        btV.id = i;
+        tdAction.appendChild(btV);
+
+        let span = document.createElement("span");
+        span.innerHTML = " - ";
+        tdAction.appendChild(span);
+
+        let btX = document.createElement("a");
+        btX.innerHTML = "X";
+        btX.classList.add("remove");
+        tdAction.appendChild(btX);
+
+        let tr = document.createElement("tr");
+        tr.appendChild(tdName);
+        tr.appendChild(tdEmail);
+        tr.appendChild(tdAction);
+
+        usersLista.appendChild(tr);
+        //i = i + 1;
+        //i += 1;
+        i ++;
+    });
     
+}
+
+
+
+ 
+var botoesV = document.querySelectorAll(".show");
+botoesV.forEach((b) => {
+    b.addEventListener("click", () =>{
+        const id = b.id;
+        b.innerHTML = users[id]. nascimento;
+    })
+})
 
 if(userLogado){
     if(Logado)
@@ -16,7 +61,7 @@ if(userLogado){
 
 var formR = document.getElementById("formRegister");
 if(formR)
-    formR.addEventListener("submit", (e) => {
+    formR.addEventListener("click", (e) => {
     e.preventDefault(); //impede atualizar a tela
 
     let name = document.getElementById("iName").value
@@ -32,14 +77,18 @@ if(formR)
     }
     users.push(user)
     localStorage.setItem("users", JSON.stringify(users))
-    
+
+    const modalRegister = document.getElementById("modalRegister");
+    modalRegister.classList.remove("flex");
+    modalRegister.classList.add("hidden")
+    window.location.href = "painel.html"
     
 })
 
 
 var formL = document.getElementById("formLogin");
 if(formL)
-formL.addEventListener("submit", (e) => {
+formL.addEventListener("click", (e) => {
     e.preventDefault();
 
     let email = document.getElementById("iEmailLogin").value

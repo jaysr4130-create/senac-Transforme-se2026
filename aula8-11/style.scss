@@ -24,7 +24,8 @@ $backgrounds: (
     "white": $color-white,
     "about": $color-about,
     "feature": $color-feature,
-    "prices": $color-prices
+    "prices": $color-prices,
+    "black-50": rgba(0, 0, 0, 0.5)
 );
 
 $text-colors: (
@@ -432,6 +433,14 @@ $text-alignments: (
     display: block;
 }
 
+.column{
+    flex-direction: column;
+}
+
+.hidden{
+    display: none;
+}
+
 .flex {
     display: flex;
 }
@@ -727,4 +736,15 @@ $gaps: (
 
 .z-50 {
     z-index: 50;
+}
+
+$fonts:(
+    "primary":$font-primary,
+    "secondary":$font-secondary
+);
+
+@each $name, $font in $fonts {
+    .font-#{$name}{
+        font-family: $font;
+    }
 }
