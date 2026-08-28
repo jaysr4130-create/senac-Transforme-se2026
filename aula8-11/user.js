@@ -14,11 +14,12 @@ function createButton(text, classes, i) {
 
 
     bt.classList.add("cursor-pointer");
-    bt.classList.add("mx-2");
-    bt.classList.add("py-2");
+    bt.classList.add("shadow-lg");
+    bt.classList.add("mr-2");
+    bt.classList.add("p-2");
     bt.classList.add("px-4");
-    bt.classList.add("hover:shadow");
-    bt.classList.add("hover:shadow-md");
+    bt.classList.add("hover:shadow-inner");
+    bt.classList.add("ml-auto");
 
     bt.classList.add("roudend");
 
