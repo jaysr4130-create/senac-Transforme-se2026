@@ -3,31 +3,34 @@ var Logado = JSON.parse(localStorage.getItem("Logado")) || {};
 var userLogado = document.getElementById("userLogado"); // acesso com a html
 
 
-function createButton(text, classes, i){
-        let bt = document.createElement("a");
-        bt.innerHTML = text;
-        
+function createButton(text, classes, i) {
+    let bt = document.createElement("a");
+    bt.innerHTML = text;
 
-        bt.classList.add(classes);
 
-        bt.classList.add("cursor-pointer");
-        bt.classList.add("mx-2");
-        bt.classList.add("py-2");
-        bt.classList.add("px-4");
-        bt.classList.add("hover:shadow");
-        bt.classList.add("hover:shadow-md");  
-        
-        bt.classList.add("roudend");
-    
-        bt.dataset.id = i;
-        return bt;
+    classes.forEach(c => {
+        bt.classList.add(c);
+    });
+
+
+    bt.classList.add("cursor-pointer");
+    bt.classList.add("mx-2");
+    bt.classList.add("py-2");
+    bt.classList.add("px-4");
+    bt.classList.add("hover:shadow");
+    bt.classList.add("hover:shadow-md");
+
+    bt.classList.add("roudend");
+
+    bt.dataset.id = i;
+    return bt;
 }
 
 
 var usersLista = document.getElementById("usersLista")
-if(usersLista){
+if (usersLista) {
     let i = 0;
-   users.forEach( (u) => {
+    users.forEach((u) => {
         let tdName = document.createElement("td");
         tdName.innerHTML = u.nome;
 
@@ -35,17 +38,17 @@ if(usersLista){
         tdEmail.innerHTML = u.email;
 
         let tdAction = document.createElement("td");
-        tdAction.appendChild( createButton("V", "show", i));
+        tdAction.appendChild(createButton("V", ["show","bg-primary"], i));
 
         let span = document.createElement("span");
         span.innerHTML = " - ";
         tdAction.appendChild(span);
 
-    
-        
-        tdAction.appendChild(createButton("X", "remove", i));
 
-        
+
+        tdAction.appendChild(createButton("X",  ["remove","bg-red"], i));
+
+
 
         let tr = document.createElement("tr");
         tr.appendChild(tdName);
@@ -55,96 +58,96 @@ if(usersLista){
         usersLista.appendChild(tr);
         //i = i + 1;
         //i += 1;
-        i ++;
+        i++;
     });
-    
+
 }
 
 
 
- 
+
 var botoesV = document.querySelectorAll(".show");
 botoesV.forEach((b) => {
-    b.addEventListener("click", () =>{
+    b.addEventListener("click", () => {
         const id = b.dataset.id;
-        b.innerHTML = users[id]. nascimento;
+        b.innerHTML = users[id].nascimento;
     })
 })
 
 var botoesX = document.querySelectorAll(".remove");
 botoesX.forEach((b) => {
-    b.addEventListener("click", () =>{
+    b.addEventListener("click", () => {
         const id = b.dataset.id
         users.splice(id, 1);
         localStorage.setItem("users", JSON.stringify(users));
-     window.location.href = "painel.html"
-        
+        window.location.href = "painel.html"
+
 
 
     })
 })
 
-if(userLogado){
-    if(Logado)
-        userLogado.innerHTML = "Olá " + JSON.stringify(Logado.nome )
+if (userLogado) {
+    if (Logado)
+        userLogado.innerHTML = "Olá " + JSON.stringify(Logado.nome)
 }
-    
+
 
 //
 
 var formR = document.getElementById("formRegister");
-if(formR)
+if (formR)
     formR.addEventListener("click", (e) => {
-    e.preventDefault(); //impede atualizar a tela
+        e.preventDefault(); //impede atualizar a tela
 
-    let name = document.getElementById("iName").value
-    let email = document.getElementById("iEmail").value
-    let pass = document.getElementById("iPass").value
-    let birth = document.getElementById("iBirth").value
+        let name = document.getElementById("iName").value
+        let email = document.getElementById("iEmail").value
+        let pass = document.getElementById("iPass").value
+        let birth = document.getElementById("iBirth").value
 
-    const user = {
-        nome: name,
-        email: email,
-        senha: pass,
-        nascimento: birth
-    }
-    users.push(user)
-    localStorage.setItem("users", JSON.stringify(users))
+        const user = {
+            nome: name,
+            email: email,
+            senha: pass,
+            nascimento: birth
+        }
+        users.push(user)
+        localStorage.setItem("users", JSON.stringify(users))
 
-    const modalRegister = document.getElementById("modalRegister");
-    modalRegister.classList.remove("flex");
-    modalRegister.classList.add("hidden")
-    window.location.href = "painel.html"
-    
-})
+        const modalRegister = document.getElementById("modalRegister");
+        modalRegister.classList.remove("flex");
+        modalRegister.classList.add("hidden")
+        window.location.href = "painel.html"
+
+    })
 
 
 var formL = document.getElementById("formLogin");
-if(formL)
-formL.addEventListener("click", (e) => {
-    e.preventDefault();
+if (formL)
+    formL.addEventListener("click", (e) => {
+        e.preventDefault();
 
-    let email = document.getElementById("iEmailLogin").value
-    let pass = document.getElementById("iPassLogin").value
+        let email = document.getElementById("iEmailLogin").value
+        let pass = document.getElementById("iPassLogin").value
 
-    let user = users.find( u => {
-        return  u.email == email
-    } )
+        let user = users.find(u => {
+            return u.email == email
+        })
 
-    if(!user){
-          console.log("Usuário não encontrado")
-    return
+        if (!user) {
+            console.log("Usuário não encontrado")
+            return
 
-    }
+        }
 
-    if(user.senha == pass){
-        console.log("Usuário Logado")
+        if (user.senha == pass) {
+            console.log("Usuário Logado")
 
-        localStorage.setItem("Logado", JSON.stringify(user))
-        
-        window.location.href = "painel.html"
-    } else{
-       console.log("Usuário Inválido") 
-    }
-})
+            localStorage.setItem("Logado", JSON.stringify(user))
+
+            window.location.href = "painel.html"
+        } else {
+            console.log("Usuário Inválido")
+        }
+    })
 
