@@ -1,6 +1,29 @@
 var users = JSON.parse(localStorage.getItem("users")) || [];
 var Logado = JSON.parse(localStorage.getItem("Logado")) || {};
 var userLogado = document.getElementById("userLogado"); // acesso com a html
+
+
+function createButton(text, classes, i){
+        let bt = document.createElement("a");
+        bt.innerHTML = text;
+        
+
+        bt.classList.add(classes);
+
+        bt.classList.add("cursor-pointer");
+        bt.classList.add("mx-2");
+        bt.classList.add("py-2");
+        bt.classList.add("px-4");
+        bt.classList.add("hover:shadow");
+        bt.classList.add("hover:shadow-md");  
+        
+        bt.classList.add("roudend");
+    
+        bt.dataset.id = i;
+        return bt;
+}
+
+
 var usersLista = document.getElementById("usersLista")
 if(usersLista){
     let i = 0;
@@ -12,20 +35,17 @@ if(usersLista){
         tdEmail.innerHTML = u.email;
 
         let tdAction = document.createElement("td");
-        let btV = document.createElement("a");
-        btV.innerHTML = "V";
-        btV.classList.add("Show");
-        btV.id = i;
-        tdAction.appendChild(btV);
+        tdAction.appendChild( createButton("V", "show", i));
 
         let span = document.createElement("span");
         span.innerHTML = " - ";
         tdAction.appendChild(span);
 
-        let btX = document.createElement("a");
-        btX.innerHTML = "X";
-        btX.classList.add("remove");
-        tdAction.appendChild(btX);
+    
+        
+        tdAction.appendChild(createButton("X", "remove", i));
+
+        
 
         let tr = document.createElement("tr");
         tr.appendChild(tdName);
@@ -46,8 +66,21 @@ if(usersLista){
 var botoesV = document.querySelectorAll(".show");
 botoesV.forEach((b) => {
     b.addEventListener("click", () =>{
-        const id = b.id;
+        const id = b.dataset.id;
         b.innerHTML = users[id]. nascimento;
+    })
+})
+
+var botoesX = document.querySelectorAll(".remove");
+botoesX.forEach((b) => {
+    b.addEventListener("click", () =>{
+        const id = b.dataset.id
+        users.splice(id, 1);
+        localStorage.setItem("users", JSON.stringify(users));
+     window.location.href = "painel.html"
+        
+
+
     })
 })
 
@@ -57,7 +90,7 @@ if(userLogado){
 }
     
 
-
+//
 
 var formR = document.getElementById("formRegister");
 if(formR)
